@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-11-27
+
+### Fixed
+
+- Checks required filter columns with Eloquent Kompact's `is_not()` helper, keeping compatibility with Eloquent Kompact `^2.0` and `^3.0`.
+
 ## [0.4.0] - 2026-11-16
 
 ### Changed
