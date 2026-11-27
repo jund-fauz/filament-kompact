@@ -22,8 +22,8 @@ use UnitEnum;
 use Zvizvi\FilamentColumnFilters\Filters\ColumnFilter;
 use function JundFauz\EloquentKompact\Array\flat;
 use function JundFauz\EloquentKompact\collect;
+use function JundFauz\EloquentKompact\is_not;
 use function JundFauz\EloquentKompact\is_not_null;
-use function JundFauz\EloquentKompact\not_in_array;
 
 final class Filter
 {
@@ -182,7 +182,7 @@ final class Filter
                             ->toArray();
                     });
 
-                    $required = not_in_array($columnName, $nullable);
+                    $required = is_not('in', $columnName, $nullable);
 
                     $filterData = $column
                         ->getTable()
