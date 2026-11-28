@@ -2,6 +2,7 @@
 
 namespace JundFauz\FilamentKompact;
 
+use JundFauz\FilamentKompact\Actions\CreateActionMacros;
 use JundFauz\FilamentKompact\Form\RepeaterMacros;
 use JundFauz\FilamentKompact\Infolist\TextEntryMacros;
 use JundFauz\FilamentKompact\Table\ColumnMacros;
@@ -13,6 +14,7 @@ class Macros
         RepeaterMacros::class,
         TextEntryMacros::class,
         TextColumnMacros::class,
-        ColumnMacros::class
+        ColumnMacros::class,
+        CreateActionMacros::class
     ];
 }
