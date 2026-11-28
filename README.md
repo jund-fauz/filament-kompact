@@ -197,12 +197,33 @@ Filter::resolveOptionQueryUsing(function (&$query, &$relationNames, string $colu
 });
 ```
 
+## Configuration
+
+The service provider merges `config/filament-kompact.php`. Publish it to change the defaults:
+
+```bash
+php artisan vendor:publish --tag=filament-kompact-config
+```
+
+| Key | Does |
+|---|---|
+| `auto-translate` | Calls `translateLabel()` on every action, field, column and entry |
+| `default-placeholder` | The placeholder used by `applying-placeholder-on` (`null` for none) |
+| `applying-placeholder-on` | `'column'` and/or `'entry'` to apply the placeholder on all of them, or `'column' => 'name'` to apply it on the one with that name |
+| `use-formatter` | Turns the formatters of `TextColumn` and `TextEntry` on or off |
+| `applying-format-on` | The formats to apply, from `FormatterConfigKey`: `wrapName`, `attributes`, `signedChange`, `enum`, `boolean`, `gram`, `pcs`, `percentage`. `gram`, `pcs`, `percentage`, `enum` and `boolean` follow the column naming convention (`weight_gram`, `stock_pcs`, `active_is`) |
+| `custom-formatter` | `FormatterConfigKey::textColumn` / `textEntry` => `['column_name' => fn ($column) => ...]` |
+
+`attributes` calls `attributesSummary()` on the record, so list it only when your models have it.
+
 ## Macros
 
 | Macro | Does |
 |---|---|
 | `TextColumn::formatId(string $prefix, ?int $digit = 3)` | Pads the state with `0` and adds the prefix: `5` → `INV-005` |
 | `TextEntry::formatId(string $prefix, ?int $digit = 3)` | The same, for an infolist |
+| `TextColumn::formatAddress()` / `TextEntry::formatAddress()` | Keeps the part of the state after the last comma: `Jl. Merdeka 1, Bandung` → `Bandung` |
+| `CreateAction::convertToAdd($icon = null)` | Replaces `Buat` in the label with `Tambah` and sets the icon (default `Heroicon::Plus`) |
 | `TextColumn::searchSortable($sortableCondition = true, $searchableCondition = true)` | `searchable()` and `sortable()` |
 | `Repeater::minOneItem()` | Starts with one item, requires at least one, and hides the delete button of the last item |
 | `Column::createFilter(?object $stats = null)` | `Filter::createForColumn()`, when `zvizvi/filament-column-filters` is installed. Does nothing while its plugin is not registered on the panel |
