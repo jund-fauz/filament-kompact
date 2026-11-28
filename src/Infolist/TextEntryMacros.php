@@ -16,4 +16,9 @@ final class TextEntryMacros extends TextEntry
     {
         TextEntry::macro(__FUNCTION__, self::idFormatter());
     }
+
+    public static function formatAddress(): void
+    {
+        TextEntry::macro(__FUNCTION__, self::addressFormatter());
+    }
 }

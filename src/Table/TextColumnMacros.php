@@ -18,6 +18,11 @@ final class TextColumnMacros extends TextColumn
         TextColumn::macro(__FUNCTION__, self::idFormatter());
     }
 
+    public static function formatAddress(): void
+    {
+        TextColumn::macro(__FUNCTION__, self::addressFormatter());
+    }
+
     public static function searchSortable(): void
     {
         TextColumn::macro(__FUNCTION__, function (array|bool|Closure $sortableCondition = true, array|bool|Closure $searchableCondition = true) {
