@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-28
+
+### Added
+
+- Config file `filament-kompact.php` (publish tag `filament-kompact-config`) and `FilamentKompactServiceProvider::inject()`, which configures Filament components from it: automatic label translation, a default placeholder, and the `TextColumn`/`TextEntry` formatters (wrap `name`, signed `*change*` colors, badges for `enum` and `boolean` columns, `gram`/`pcs`/`percentage` formats) plus custom formatters per column name.
+- `TextColumn::formatAddress()` and `TextEntry::formatAddress()`: keep the part of the state after the last comma.
+- `CreateAction::convertToAdd()`: replaces `Buat` with `Tambah` in the label and sets the icon.
+
+### Tests
+
+- Added `InjectTest` for the injected defaults, the config keys, `formatAddress()` and `convertToAdd()`.
+
 ## [0.4.1] - 2026-11-27
 
 ### Fixed
@@ -106,7 +118,9 @@ First release.
 
 - Added tests for `KompactTable`, `ColumnTimestamps`, `Filter`, the macros and `Format`, and a GitHub Actions workflow on PHP 8.3–8.5 with Laravel 13.
 
-[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.4.1...v0.5.0
+[0.4.1]: https://github.com/jund-fauz/filament-kompact/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/jund-fauz/filament-kompact/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.2.1...v0.3.0
