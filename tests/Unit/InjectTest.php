@@ -5,9 +5,11 @@ namespace JundFauz\FilamentKompact\Tests\Unit;
 use Filament\Actions\CreateAction;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Support\ServiceProvider;
 use JundFauz\FilamentKompact\FilamentKompactServiceProvider;
+use JundFauz\FilamentKompact\Helper\AddAction;
 use JundFauz\FilamentKompact\Internal\ConfigKey\FormatterConfigKey;
 use JundFauz\FilamentKompact\Internal\ConfigKey\MainConfigKey;
 use JundFauz\FilamentKompact\Tests\Fixtures\TableComponent;
@@ -134,5 +136,22 @@ class InjectTest extends TestCase
 
         $custom = CreateAction::make()->convertToAdd('heroicon-o-plus-circle');
         $this->assertSame('heroicon-o-plus-circle', $custom->getIcon());
+    }
+
+    #[Test]
+    public function convert_to_add_uses_the_globally_configured_icon(): void
+    {
+        $this->assertSame(Heroicon::Plus, CreateAction::make()->convertToAdd()->getIcon());
+
+        AddAction::iconUsing('heroicon-o-plus-circle');
+
+        try {
+            $this->assertSame('heroicon-o-plus-circle', CreateAction::make()->convertToAdd()->getIcon());
+            $this->assertSame('heroicon-o-bolt', CreateAction::make()->convertToAdd('heroicon-o-bolt')->getIcon());
+        } finally {
+            AddAction::iconUsing(null);
+        }
+
+        $this->assertSame(Heroicon::Plus, CreateAction::make()->convertToAdd()->getIcon());
     }
 }
