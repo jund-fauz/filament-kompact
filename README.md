@@ -223,7 +223,7 @@ php artisan vendor:publish --tag=filament-kompact-config
 | `TextColumn::formatId(string $prefix, ?int $digit = 3)` | Pads the state with `0` and adds the prefix: `5` → `INV-005` |
 | `TextEntry::formatId(string $prefix, ?int $digit = 3)` | The same, for an infolist |
 | `TextColumn::formatAddress()` / `TextEntry::formatAddress()` | Keeps the part of the state after the last comma: `Jl. Merdeka 1, Bandung` → `Bandung` |
-| `CreateAction::convertToAdd($icon = null)` | Replaces `Buat` in the label with `Tambah` and sets the icon (default `Heroicon::Plus`) |
+| `CreateAction::convertToAdd($icon = null)` | Replaces `Buat` in the label with `Tambah` and sets the icon: the argument, else `AddAction::iconUsing()`, else `Heroicon::Plus` |
 | `TextColumn::searchSortable($sortableCondition = true, $searchableCondition = true)` | `searchable()` and `sortable()` |
 | `Repeater::minOneItem()` | Starts with one item, requires at least one, and hides the delete button of the last item |
 | `Column::createFilter(?object $stats = null)` | `Filter::createForColumn()`, when `zvizvi/filament-column-filters` is installed. Does nothing while its plugin is not registered on the panel |
@@ -231,6 +231,12 @@ php artisan vendor:publish --tag=filament-kompact-config
 ```php
 TextColumn::make('id')->formatId('INV-');
 TextColumn::make('code')->formatId('P-', 5); // 42 → P-00042
+```
+
+Set the icon of every `convertToAdd()` once, e.g. in a service provider's `boot()`:
+
+```php
+AddAction::iconUsing(FontAwesomeIcon::Plus);
 ```
 
 ## Format
