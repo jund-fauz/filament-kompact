@@ -4,9 +4,9 @@ namespace JundFauz\FilamentKompact\Actions;
 
 use BackedEnum;
 use Filament\Actions\CreateAction;
-use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 use JundFauz\EloquentKompact\Builder\Str;
+use JundFauz\FilamentKompact\Helper\AddAction;
 
 /**
  * @internal
@@ -21,7 +21,7 @@ final class CreateActionMacros
             /** @var CreateAction $this */
             return $this
                 ->label(fn () => Str::of($currentLabel)->concat($this->getModelLabel())->replace('Buat', 'Tambah')->value())
-                ->icon($icon ?? Heroicon::Plus);
+                ->icon($icon ?? AddAction::getIcon());
         });
     }
 }
