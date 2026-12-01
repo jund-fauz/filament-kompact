@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-01
+
+### Changed
+
+- **Breaking:** renamed the parameter of `Format::gram()`, `Format::pcs()`, `Format::percentage()`, `Format::carat()` (was `$num`) and `Format::time()` (was `$value`) to `$state`, so they can be passed directly to Filament's `formatStateUsing()` as first-class callables (e.g. `->formatStateUsing(Format::gram(...))`). Callers using named arguments (`num:` / `value:`) need to update to `state:`.
+
+### Tests
+
+- Added a test that every `Format` method works as a first-class callable in `formatStateUsing()`.
+
 ## [0.6.0] - 2026-11-29
 
 ### Added
@@ -128,7 +138,8 @@ First release.
 
 - Added tests for `KompactTable`, `ColumnTimestamps`, `Filter`, the macros and `Format`, and a GitHub Actions workflow on PHP 8.3–8.5 with Laravel 13.
 
-[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/jund-fauz/filament-kompact/compare/v0.4.0...v0.4.1
