@@ -2,6 +2,10 @@
 
 namespace JundFauz\FilamentKompact\Tests\Unit;
 
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
+use JundFauz\FilamentKompact\Tests\Fixtures\TableComponent;
 use JundFauz\FilamentKompact\Tests\TestCase;
 use JundFauz\FilamentKompact\UI\Formatter\Format;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -90,5 +94,20 @@ class FormatTest extends TestCase
     {
         $this->assertSame('08:30', Format::time('08:30:59'));
         $this->assertSame('08:30', Format::time('08:30'));
+    }
+
+    #[Test]
+    public function every_formatter_can_be_passed_as_a_first_class_callable_to_format_state_using(): void
+    {
+        $this->assertSame('1.235 gr', TextColumn::make('weight')->formatStateUsing(Format::gram(...))->formatState('1.2341'));
+        $this->assertSame('1,200 pcs', TextColumn::make('stock')->formatStateUsing(Format::pcs(...))->formatState(1200));
+        $this->assertSame('12.5%', TextColumn::make('tax')->formatStateUsing(Format::percentage(...))->formatState(12.5));
+        $this->assertSame('24 K', TextColumn::make('purity')->formatStateUsing(Format::carat(...))->formatState(24));
+        $this->assertSame('08:30', TextColumn::make('shift')->formatStateUsing(Format::time(...))->formatState('08:30:59'));
+
+        $entry = TextEntry::make('weight')->formatStateUsing(Format::gram(...));
+        $entry->container(Schema::make(new TableComponent()));
+
+        $this->assertSame('1.235 gr', $entry->formatState('1.2341'));
     }
 }
