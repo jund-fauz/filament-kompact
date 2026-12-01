@@ -251,6 +251,12 @@ Every formatter returns `-` for a blank value. `gram()`, `pcs()` and `percentage
 | `Format::carat()` | `24` → `24 K` |
 | `Format::time()` | `08:30:59` → `08:30` |
 
+Every method names its parameter `$state`, so it can be passed directly to Filament's `formatStateUsing()` as a first-class callable:
+
+```php
+TextColumn::make('weight')->formatStateUsing(Format::gram(...));
+```
+
 ## Testing
 
 ```bash
