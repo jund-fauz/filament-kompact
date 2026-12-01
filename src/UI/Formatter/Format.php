@@ -8,48 +8,48 @@ use function JundFauz\EloquentKompact\same_with;
 
 class Format
 {
-    public static function gram(mixed $num): string
+    public static function gram(mixed $state): string
     {
-        if (blank($num) || same_with($num, 0.0, 'float')) {
+        if (blank($state) || same_with($state, 0.0, 'float')) {
             return '-';
         }
 
-        return BigDecimal::of((string) $num)->toScale(3, RoundingMode::Ceiling) . ' gr';
+        return BigDecimal::of((string) $state)->toScale(3, RoundingMode::Ceiling) . ' gr';
     }
 
-    public static function pcs(mixed $num): string
+    public static function pcs(mixed $state): string
     {
-        if (blank($num) || same_with($num, 0.0, 'float')) {
+        if (blank($state) || same_with($state, 0.0, 'float')) {
             return '-';
         }
 
-        return number_format((int)$num) . ' pcs';
+        return number_format((int)$state) . ' pcs';
     }
 
-    public static function percentage(mixed $num): string
+    public static function percentage(mixed $state): string
     {
-        if (blank($num) || same_with($num, 0.0, 'float')) {
+        if (blank($state) || same_with($state, 0.0, 'float')) {
             return '-';
         }
 
-        return "$num%";
+        return "$state%";
     }
 
-    public static function carat(mixed $num): string
+    public static function carat(mixed $state): string
     {
-        if (blank($num)) {
+        if (blank($state)) {
             return '-';
         }
 
-        return "$num K";
+        return "$state K";
     }
 
-    public static function time(mixed $value): string
+    public static function time(mixed $state): string
     {
-        if (blank($value)) {
+        if (blank($state)) {
             return '-';
         }
 
-        return substr($value, 0, 5);
+        return substr($state, 0, 5);
     }
 }
