@@ -42,7 +42,7 @@ Design decisions:
 
 - **Build on the convention, don't duplicate it.** Column behavior comes from Eloquent Kompact instead of being detected a second time.
 - **Optional integrations degrade quietly.** Column filters use `zvizvi/filament-column-filters` when it is installed and registered; without it, columns simply get no filter.
-- **Honest versioning.** Still `0.x`: minor releases may break until `1.0.0`, as described in [Versioning](#versioning).
+- **Honest versioning.** Follows [Semantic Versioning](#versioning).
 
 Where it is used: the table and filter layer of the production ERP it was extracted from.
 
@@ -52,7 +52,7 @@ Timeline (from the git history): repository created on 2026-11-07, first release
 
 ## Versioning
 
-This package follows [Semantic Versioning](https://semver.org). It is still in initial development (`0.x`): a minor release (`0.x.0`) may contain breaking changes, while a patch release (`0.x.y`) never does. Composer's `^0.x` constraint only allows patch updates, so require it as e.g. `^0.4`. The API is considered stable from `1.0.0`.
+This package follows [Semantic Versioning](https://semver.org). Breaking changes are released in a new major version (`X.0.0`), new backwards-compatible features in a minor version (`1.X.0`), and bug fixes in a patch version (`1.0.X`).
 
 Classes and methods marked `@internal` are not covered by this promise and may change in any release.
 
@@ -225,7 +225,7 @@ php artisan vendor:publish --tag=filament-kompact-config
 | `TextColumn::formatAddress()` / `TextEntry::formatAddress()` | Keeps the part of the state after the last comma: `Jl. Merdeka 1, Bandung` → `Bandung` |
 | `CreateAction::convertToAdd($icon = null)` | Replaces `Buat` in the label with `Tambah` and sets the icon: the argument, else `AddAction::iconUsing()`, else `Heroicon::Plus` |
 | `TextColumn::searchSortable($sortableCondition = true, $searchableCondition = true)` | `searchable()` and `sortable()` |
-| `Repeater::minOneItem()` | Starts with one item, requires at least one, and hides the delete button of the last item |
+| `Repeater::minItem(int $count)` | Starts with `$count` items, requires at least `$count`, and hides the delete button while at or below `$count` items |
 | `Column::createFilter(?object $stats = null)` | `Filter::createForColumn()`, when `zvizvi/filament-column-filters` is installed. Does nothing while its plugin is not registered on the panel |
 
 ```php
