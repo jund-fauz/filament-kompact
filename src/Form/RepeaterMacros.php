@@ -10,14 +10,14 @@ use Filament\Forms\Components\Repeater;
  */
 final class RepeaterMacros extends Repeater
 {
-    public static function minOneItem(): void
+    public static function minItem(): void
     {
-        Repeater::macro('minOneItem', function () {
+        Repeater::macro('minItem', function (int $count) {
             return $this
-                ->defaultItems(1)
-                ->minItems(1)
+                ->defaultItems($count)
+                ->minItems($count)
                 ->deleteAction(fn (Action $action) => $action->extraAttributes(
-                    fn (Repeater $component) => count($component->getState() ?? []) <= 1
+                    fn (Repeater $component) => count($component->getState() ?? []) <= $count
                         ? [
                             'style' => 'visibility: hidden;',
                             'tabindex' => '-1',
