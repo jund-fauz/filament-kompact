@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-02
+
+First stable release.
+
+### Changed
+
+- **Breaking:** replaced `Repeater::minOneItem()` with `Repeater::minItem(int $count)`, which sets `defaultItems($count)`, `minItems($count)`, and hides the delete button while the item count is at or below `$count`. Callers using `->minOneItem()` need to update to `->minItem(1)`.
+
+### Tests
+
+- Updated the unit, feature, Livewire, and browser tests for `Repeater::minItem(int $count)`, including verifying default items, minimum items, and delete button visibility with `$count > 1`.
+
 ## [0.7.0] - 2026-12-01
 
 ### Changed
@@ -138,7 +150,8 @@ First release.
 
 - Added tests for `KompactTable`, `ColumnTimestamps`, `Filter`, the macros and `Format`, and a GitHub Actions workflow on PHP 8.3–8.5 with Laravel 13.
 
-[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.7.0...v1.0.0
 [0.7.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.4.1...v0.5.0
