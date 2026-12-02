@@ -5,6 +5,7 @@ namespace JundFauz\FilamentKompact\Tests\Unit;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
@@ -107,6 +108,33 @@ class MacrosTest extends TestCase
         $this->assertSame($hidden, $repeater->getAction('delete')->getExtraAttributes());
 
         $livewire->data = ['items' => ['a' => ['name' => 'Apple'], 'b' => ['name' => 'Bread'], 'c' => ['name' => 'Cola']]];
+        $this->assertSame([], $repeater->getAction('delete')->getExtraAttributes());
+    }
+
+    #[Test]
+    public function repeater_min_item_accepts_a_closure(): void
+    {
+        $livewire = new FormComponent();
+        $livewire->data = ['min' => 2];
+
+        $repeater = Repeater::make('items')
+            ->schema([TextInput::make('name')])
+            ->minItem(fn (Get $get): int => (int) $get('min'));
+
+        Schema::make($livewire)->statePath('data')->components([
+            TextInput::make('min'),
+            $repeater,
+        ])->getComponents();
+
+        $this->assertSame(2, $repeater->getMinItems());
+        $this->assertCount(2, $repeater->getDefaultState());
+
+        $hidden = ['style' => 'visibility: hidden;', 'tabindex' => '-1', 'aria-hidden' => 'true'];
+
+        $livewire->data = ['min' => 2, 'items' => ['a' => ['name' => 'Apple'], 'b' => ['name' => 'Bread']]];
+        $this->assertSame($hidden, $repeater->getAction('delete')->getExtraAttributes());
+
+        $livewire->data = ['min' => 1, 'items' => ['a' => ['name' => 'Apple'], 'b' => ['name' => 'Bread']]];
         $this->assertSame([], $repeater->getAction('delete')->getExtraAttributes());
     }
 
