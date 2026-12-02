@@ -26,7 +26,7 @@ class MacrosTest extends TestCase
         $this->assertTrue(TextColumn::hasMacro('formatId'));
         $this->assertTrue(TextColumn::hasMacro('searchSortable'));
         $this->assertTrue(TextEntry::hasMacro('formatId'));
-        $this->assertTrue(Repeater::hasMacro('minOneItem'));
+        $this->assertTrue(Repeater::hasMacro('minItem'));
         $this->assertTrue(Column::hasMacro('createFilter'));
     }
 
@@ -83,29 +83,30 @@ class MacrosTest extends TestCase
     }
 
     #[Test]
-    public function repeater_min_one_item_requires_one_item(): void
+    public function repeater_min_item_sets_default_and_minimum_items(): void
     {
-        $repeater = Repeater::make('items')->minOneItem();
+        $repeater = Repeater::make('items')->minItem(2);
 
-        $this->assertSame(1, $repeater->getMinItems());
+        $this->assertSame(2, $repeater->getMinItems());
+        $this->assertCount(2, $repeater->getDefaultState());
     }
 
     #[Test]
-    public function repeater_min_one_item_hides_the_delete_button_of_the_last_item(): void
+    public function repeater_min_item_hides_the_delete_button_at_or_below_the_minimum(): void
     {
         $livewire = new FormComponent();
-        $repeater = Repeater::make('items')->schema([TextInput::make('name')])->minOneItem();
+        $repeater = Repeater::make('items')->schema([TextInput::make('name')])->minItem(2);
         Schema::make($livewire)->statePath('data')->components([$repeater])->getComponents();
 
-        $livewire->data = ['items' => ['a' => ['name' => 'Apple']]];
+        $hidden = ['style' => 'visibility: hidden;', 'tabindex' => '-1', 'aria-hidden' => 'true'];
 
-        $this->assertSame(
-            ['style' => 'visibility: hidden;', 'tabindex' => '-1', 'aria-hidden' => 'true'],
-            $repeater->getAction('delete')->getExtraAttributes(),
-        );
+        $livewire->data = ['items' => ['a' => ['name' => 'Apple']]];
+        $this->assertSame($hidden, $repeater->getAction('delete')->getExtraAttributes());
 
         $livewire->data = ['items' => ['a' => ['name' => 'Apple'], 'b' => ['name' => 'Bread']]];
+        $this->assertSame($hidden, $repeater->getAction('delete')->getExtraAttributes());
 
+        $livewire->data = ['items' => ['a' => ['name' => 'Apple'], 'b' => ['name' => 'Bread'], 'c' => ['name' => 'Cola']]];
         $this->assertSame([], $repeater->getAction('delete')->getExtraAttributes());
     }
 

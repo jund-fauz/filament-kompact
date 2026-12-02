@@ -28,7 +28,7 @@ class ProductResource extends Resource
             Repeater::make('variants_array')
                 ->label('Variants')
                 ->schema([TextInput::make('label')->required()])
-                ->minOneItem(),
+                ->minItem(1),
         ]);
     }
 

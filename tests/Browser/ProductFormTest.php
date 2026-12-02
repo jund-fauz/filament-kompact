@@ -7,7 +7,7 @@ use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
- * Repeater::minOneItem() and TextEntry::formatId() in a real browser
+ * Repeater::minItem() and TextEntry::formatId() in a real browser
  */
 class ProductFormTest extends BrowserTestCase
 {

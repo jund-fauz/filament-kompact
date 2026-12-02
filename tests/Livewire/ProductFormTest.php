@@ -11,7 +11,7 @@ use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
- * Repeater::minOneItem() inside the create and edit pages of a Filament resource
+ * Repeater::minItem() inside the create and edit pages of a Filament resource
  */
 class ProductFormTest extends PanelTestCase
 {
