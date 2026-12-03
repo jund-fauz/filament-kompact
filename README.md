@@ -257,6 +257,13 @@ Every method names its parameter `$state`, so it can be passed directly to Filam
 TextColumn::make('weight')->formatStateUsing(Format::gram(...));
 ```
 
+Append `s` to any method name (`grams()`, `pcss()`, `percentages()`, `carats()`, `times()`) to format multiple values at once. Multiple arguments return an array of formatted strings; a single argument returns the formatted string directly:
+
+```php
+Format::grams('1.2341', 0.5, 0); // ['1.235 gr', '0.500 gr', '-']
+Format::pcss(1200);              // '1,200 pcs'
+```
+
 ## Testing
 
 ```bash
