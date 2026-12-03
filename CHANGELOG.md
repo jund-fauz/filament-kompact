@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-03
+
+### Added
+
+- Plural variadic variants of every `Format` method via `__callStatic()`: `Format::grams()`, `Format::pcss()`, `Format::percentages()`, `Format::carats()`, and `Format::times()`. Each formats every passed value with the corresponding singular formatter and returns an array for multiple values or a single string for one; throws `InvalidArgumentException` when called with no arguments and `BadMethodCallException` for unknown methods.
+
+### Tests
+
+- Added unit tests for `Format`'s plural variadic methods (`grams()`, `pcss()`, `percentages()`, `carats()`, `times()`), covering multiple values, single-value normalization, zero arguments, and unknown static methods.
+
 ## [1.1.0] - 2026-12-02
 
 ### Changed
@@ -160,7 +170,8 @@ First release.
 
 - Added tests for `KompactTable`, `ColumnTimestamps`, `Filter`, the macros and `Format`, and a GitHub Actions workflow on PHP 8.3–8.5 with Laravel 13.
 
-[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.7.0...v1.0.0
 [0.7.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.6.0...v0.7.0
