@@ -2,9 +2,11 @@
 
 namespace JundFauz\FilamentKompact\Tests\Unit;
 
+use BadMethodCallException;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
+use InvalidArgumentException;
 use JundFauz\FilamentKompact\Tests\Fixtures\TableComponent;
 use JundFauz\FilamentKompact\Tests\TestCase;
 use JundFauz\FilamentKompact\UI\Formatter\Format;
@@ -109,5 +111,41 @@ class FormatTest extends TestCase
         $entry->container(Schema::make(new TableComponent()));
 
         $this->assertSame('1.235 gr', $entry->formatState('1.2341'));
+    }
+
+    #[Test]
+    public function plural_methods_format_multiple_values_as_an_array(): void
+    {
+        $this->assertSame(['1.235 gr', '0.500 gr', '-'], Format::grams('1.2341', 0.5, 0));
+        $this->assertSame(['1,200 pcs', '12 pcs', '-'], Format::pcss(1200, '12.9', null));
+        $this->assertSame(['12.5%', '50%', '-'], Format::percentages(12.5, 50, '0'));
+        $this->assertSame(['24 K', '0 K', '-'], Format::carats(24, 0, ''));
+        $this->assertSame(['08:30', '14:05', '-'], Format::times('08:30:59', '14:05:00', null));
+    }
+
+    #[Test]
+    public function plural_methods_return_a_string_for_a_single_value(): void
+    {
+        $this->assertSame('1.235 gr', Format::grams('1.2341'));
+        $this->assertSame('1,200 pcs', Format::pcss(1200));
+        $this->assertSame('12.5%', Format::percentages(12.5));
+        $this->assertSame('24 K', Format::carats(24));
+        $this->assertSame('08:30', Format::times('08:30:59'));
+    }
+
+    #[Test]
+    public function plural_methods_throw_when_called_without_arguments(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        Format::grams();
+    }
+
+    #[Test]
+    public function unknown_static_method_throws_bad_method_call_exception(): void
+    {
+        $this->expectException(BadMethodCallException::class);
+
+        Format::unknown(1);
     }
 }
