@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-12
+
+### Changed
+
+- **Breaking:** requires Eloquent Kompact `^3.22`; applications using an earlier Eloquent Kompact version need to upgrade it.
+- Column filter availability counts now use the table query, so filters reflect the records selected for that table.
+- `Filter::getCount()` ignores empty strings when counting non-empty column values.
+
+### Tests
+
+- Added a test verifying that column filter availability respects the table query.
+
 ## [1.2.0] - 2026-12-03
 
 ### Added
@@ -170,7 +182,8 @@ First release.
 
 - Added tests for `KompactTable`, `ColumnTimestamps`, `Filter`, the macros and `Format`, and a GitHub Actions workflow on PHP 8.3–8.5 with Laravel 13.
 
-[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/jund-fauz/filament-kompact/compare/v0.7.0...v1.0.0
