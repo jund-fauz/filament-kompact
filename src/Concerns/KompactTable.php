@@ -138,7 +138,7 @@ abstract class KompactTable
     {
         $stats = null;
         if ($statsColumns = static::getStatsColumn()) {
-            $stats = Filter::getCount($table->getModel(), $statsColumns);
+            $stats = Filter::getCount($table->getQuery(), $statsColumns);
         }
         $columns = collect(static::getColumns());
         if (static::$showTimestamps) {

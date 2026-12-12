@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOneOrMany;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use JundFauz\EloquentKompact\Builder\Str;
 use JundFauz\EloquentKompact\Column\ColumnCheck;
@@ -24,6 +25,7 @@ use function JundFauz\EloquentKompact\Array\flat;
 use function JundFauz\EloquentKompact\collect;
 use function JundFauz\EloquentKompact\is_not;
 use function JundFauz\EloquentKompact\is_not_null;
+use function JundFauz\EloquentKompact\String\str;
 
 final class Filter
 {
@@ -34,32 +36,43 @@ final class Filter
     protected static ?Closure $optionQueryResolver = null;
 
     /**
-     * @param class-string<Model> $modelClass
+     * @param class-string<Model>|Builder $source
      * @param string|array ...$columns
      * @return Model
      * @internal
      */
-    public static function getCount(string $modelClass, string|array ...$columns): Model
+    public static function getCount(string|Builder $source, string|array ...$columns): Model
     {
         flat($columns);
-        $selects = collect([]);
+        $selects = collect();
         $relationalColumns = [];
 
         foreach ($columns as $column) {
-            if (Str::of($column)->contains('.')) {
+            if (str('contains', $column, '.')) {
                 $relationalColumns[] = $column;
             } else {
-                $selects->push(RawQuery::create($column)
-                    ->replaceIfNull(RawQuery::string())
-                    ->count()
-                    ->as("{$column}_count")
-                    ->build());
+                $selects->push(
+                    RawQuery::create($column)
+                        ->nullIfSameWith(RawQuery::string())
+                        ->count()
+                        ->as("{$column}_count")
+                        ->build()
+                );
             }
         }
 
-        $result = $selects->isEmpty()
-            ? new $modelClass()
-            : $modelClass::selectRaw($selects->implode(','))->first();
+        $model = $source instanceof Builder ? $source->getModel() : new $source;
+
+        $result = match (true) {
+            $selects->isEmpty() => $model->newInstance(),
+            $source instanceof Builder => $model->newFromBuilder(
+                DB::query()
+                    ->fromSub($source, 'kompact_stats')
+                    ->selectRaw($selects->implode(','))
+                    ->first()
+            ),
+            default => $source::selectRaw($selects->implode(','))->first()
+        };
 
         if ($result) {
             foreach ($relationalColumns as $relationalColumn) {
@@ -216,7 +229,7 @@ final class Filter
                 );
 
                 if (isset($required) && $required) {
-                    $filterData = $filterData->reject(fn ($value) => blank($value));
+                    $filterData = $filterData->reject(blank(...));
                 }
 
                 return $filterData->all();
