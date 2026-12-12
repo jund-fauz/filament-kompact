@@ -7,6 +7,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use JundFauz\FilamentKompact\Tests\Fixtures\Product;
 use JundFauz\FilamentKompact\Tests\Fixtures\ProductTable;
 use JundFauz\FilamentKompact\Tests\Fixtures\TableComponent;
@@ -87,9 +88,9 @@ class KompactTableTest extends TestCase
         $this->assertSame($query, (fn () => static::getModifiedQuery())->bindTo(null, ProductTable::class)()($query));
     }
 
-    private function table(): Table
+    private function table(?Builder $query = null): Table
     {
-        return ProductTable::configure(Table::make(new TableComponent())->query(Product::query()));
+        return ProductTable::configure(Table::make(new TableComponent())->query($query ?? Product::query()));
     }
 
     /**
@@ -160,6 +161,17 @@ class KompactTableTest extends TestCase
         $columns = $this->table()->getColumns();
 
         $this->assertNotNull(FilamentColumnFilters::getColumnFilter($columns['name']));
+        $this->assertNull(FilamentColumnFilters::getColumnFilter($columns['brand']));
+    }
+
+    #[Test]
+    public function stats_columns_use_the_table_query(): void
+    {
+        Product::create(['name' => 'Bread', 'brand' => 'Acme']);
+        ProductTable::$columnStats = ['brand'];
+
+        $columns = $this->table(Product::query()->where('name', 'Apple'))->getColumns();
+
         $this->assertNull(FilamentColumnFilters::getColumnFilter($columns['brand']));
     }
 
