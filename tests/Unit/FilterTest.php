@@ -177,6 +177,24 @@ class FilterTest extends TestCase
     }
 
     #[Test]
+    public function create_for_column_formats_only_exact_carat_names_on_direct_and_related_columns(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->integer('carat')->nullable();
+            $table->integer('min_carat')->nullable();
+        });
+        Product::where('name', 'Apple')->update(['carat' => 24, 'min_carat' => 18]);
+
+        $direct = Filter::createForColumn($this->column('carat'));
+        $related = Filter::createForColumn($this->column('products.carat', Category::class));
+        $other = Filter::createForColumn($this->column('min_carat'));
+
+        $this->assertSame([24 => '24 K'], $this->filterOptions($direct));
+        $this->assertSame([24 => '24 K'], $this->filterOptions($related));
+        $this->assertSame([18 => 18], $this->filterOptions($other));
+    }
+
+    #[Test]
     public function create_for_column_uses_the_value_of_an_enum_column(): void
     {
         $options = $this->filterOptions(Filter::createForColumn($this->column('status_enum')));
