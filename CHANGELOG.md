@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-15
+
+### Added
+
+- `Filter::createForColumn()` now uses `Format::carat()` for option labels on direct and related columns named `carat`. For example, the label is `24 K` and the filter value stays `24`.
+
+### Documentation
+
+- Added an Indonesian README and documented carat filter labels in both languages.
+
+### Tests
+
+- Verified that `carat` and `products.carat` keep their original filter values and display formatted labels, while `min_carat` stays unchanged.
+
 ## [2.0.0] - 2026-12-12
 
 ### Changed
@@ -182,7 +196,8 @@ First release.
 
 - Added tests for `KompactTable`, `ColumnTimestamps`, `Filter`, the macros and `Format`, and a GitHub Actions workflow on PHP 8.3–8.5 with Laravel 13.
 
-[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/jund-fauz/filament-kompact/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.0.0...v1.1.0
