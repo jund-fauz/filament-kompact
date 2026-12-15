@@ -25,6 +25,7 @@ use function JundFauz\EloquentKompact\Array\flat;
 use function JundFauz\EloquentKompact\collect;
 use function JundFauz\EloquentKompact\is_not;
 use function JundFauz\EloquentKompact\is_not_null;
+use function JundFauz\EloquentKompact\same_with;
 use function JundFauz\EloquentKompact\String\str;
 
 final class Filter
@@ -220,6 +221,7 @@ final class Filter
                     ColumnCheck::isPcs($columnName) => Format::pcs($item),
                     ColumnCheck::isPercentage($columnName) => Format::percentage($item),
                     ColumnCheck::isEnum($columnName) => $toScalar($item),
+                    same_with($path->explode('.')->last(), 'carat') => Format::carat($item),
                     default => $item
                 };
 
