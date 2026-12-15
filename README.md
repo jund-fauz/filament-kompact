@@ -1,5 +1,7 @@
 # Filament Kompact
 
+[Bahasa Indonesia](README.id.md)
+
 A set of helper functions and macros in building app using Filament in Laravel. Built on [Eloquent Kompact](https://github.com/jund-fauz/eloquent-kompact) and its [column naming convention](https://github.com/jund-fauz/eloquent-kompact#column-naming-convention).
 
 ```bash
@@ -158,6 +160,7 @@ The options follow the column name:
 |---|---|
 | `active_is` | `Not active` and `Active` |
 | `weight_gram`, `stock_pcs`, `tax_percentage` | Formatted with [Format](#format) |
+| `carat`, `products.carat` | [Format::carat()](#format) displays `24` as `24 K` and keeps `24` as the filter value. The final column name must be exactly `carat`. |
 | `status_enum` | The value of the enum |
 | `category.name` | The names of the categories that are used by a record of the table, through a `BelongsTo`, `HasOne` or `HasMany` relation |
 
