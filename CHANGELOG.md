@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-16
+
+### Added
+
+- Added support for Eloquent Kompact `^4.0`. Applications can continue using `^3.22`.
+
+### Documentation
+
+- Updated both READMEs with the supported versions and links to the Eloquent Kompact 4.0 upgrade guides.
+
+### Tests
+
+- Expanded the GitHub Actions test matrix to cover both Eloquent Kompact version ranges on PHP 8.3, 8.4 and 8.5.
+
 ## [2.1.0] - 2026-12-15
 
 ### Added
@@ -196,7 +210,8 @@ First release.
 
 - Added tests for `KompactTable`, `ColumnTimestamps`, `Filter`, the macros and `Format`, and a GitHub Actions workflow on PHP 8.3–8.5 with Laravel 13.
 
-[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/jund-fauz/filament-kompact/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/jund-fauz/filament-kompact/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/jund-fauz/filament-kompact/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/jund-fauz/filament-kompact/compare/v1.1.0...v1.2.0
