@@ -8,7 +8,9 @@ Kumpulan fungsi dan makro untuk membangun aplikasi Laravel dengan Filament. Pake
 composer require jund-fauz/filament-kompact
 ```
 
-Gunakan PHP 8.3+, Laravel 13, Filament 5, dan Eloquent Kompact 3.22+. Laravel mendaftarkan service provider secara otomatis melalui package discovery.
+Gunakan PHP 8.3+, Laravel 13, Filament 5, dan Eloquent Kompact `^3.22` atau `^4.0`. Laravel mendaftarkan service provider secara otomatis melalui package discovery.
+
+Jika aplikasi Anda memanggil fungsi bantuan Eloquent Kompact secara langsung, baca [panduan migrasi 4.0](https://github.com/jund-fauz/eloquent-kompact/blob/v4.0.0/UPGRADE.id.md) sebelum beralih ke 4.x.
 
 Untuk menggunakan filter kolom, pasang [zvizvi/filament-column-filters](https://github.com/zvizvi/filament-column-filters) dan daftarkan pluginnya pada panel. Jika plugin belum terpasang atau terdaftar, tabel tetap berfungsi tanpa filter kolom.
 

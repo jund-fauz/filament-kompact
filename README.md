@@ -8,7 +8,9 @@ A set of helper functions and macros in building app using Filament in Laravel. 
 composer require jund-fauz/filament-kompact
 ```
 
-Requires PHP 8.3+, Laravel 13, Filament 5 and Eloquent Kompact 3.22+. The service provider is registered through package discovery.
+Requires PHP 8.3+, Laravel 13, Filament 5 and Eloquent Kompact `^3.22` or `^4.0`. The service provider is registered through package discovery.
+
+If your application calls Eloquent Kompact helpers directly, check the [4.0 upgrade guide](https://github.com/jund-fauz/eloquent-kompact/blob/v4.0.0/UPGRADE.md) before moving to 4.x.
 
 The column filters need [`zvizvi/filament-column-filters`](https://github.com/zvizvi/filament-column-filters). It is optional: without it, or while its plugin is not registered on the panel, columns get no filter.
 
