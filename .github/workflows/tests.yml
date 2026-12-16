@@ -12,7 +12,7 @@ on:
 
 jobs:
   test:
-    name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }}
+    name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }} - Eloquent Kompact ${{ matrix.kompact }}
     runs-on: ubuntu-latest
 
     strategy:
@@ -20,6 +20,7 @@ jobs:
       matrix:
         php: ['8.3', '8.4', '8.5']
         laravel: ['13.*']
+        kompact: ['^3.22', '^4.0']
         include:
           - laravel: '13.*'
             testbench: '11.*'
@@ -37,7 +38,7 @@ jobs:
       - name: Install dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "phpunit/phpunit:^10.5|^11.0|^12.0|^13.0" --dev --no-update --no-interaction
-          composer update --prefer-stable --prefer-dist --no-interaction --no-progress
+          composer update --with "jund-fauz/eloquent-kompact:${{ matrix.kompact }}" --prefer-stable --prefer-dist --no-interaction --no-progress
 
       - name: Show installed Laravel version
         run: composer show laravel/framework | grep versions
